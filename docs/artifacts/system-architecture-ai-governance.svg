@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980" role="img" aria-labelledby="title desc">
+<title id="title">AI proposes. Controls decide. Humans authorize.</title>
+<desc id="desc">System architecture and AI governance map separating historical integrations from the runnable offline application, with persistence and governance controls.</desc>
+<defs><style>
+.ink{fill:#122e47}.muted{fill:#526b77}.teal{fill:#00675f}.arrow{stroke:#00675f;stroke-width:3;fill:none;marker-end:url(#arr)}.dashed{stroke:#8ea5bd;stroke-width:2;stroke-dasharray:7 7;fill:none}
+.box{fill:#fff;stroke:#c9d8dc;stroke-width:2}.auto{fill:#e8f2f1;stroke:#8ebbb6;stroke-width:2}.control{fill:#e9eef5;stroke:#8ea5bd;stroke-width:2}.human{fill:#fff4dc;stroke:#d9ad58;stroke-width:2}.external{fill:#f3f5f6;stroke:#9eabb3;stroke-width:2}.future{fill:#f4f5f6;stroke:#aab5bb;stroke-width:2;stroke-dasharray:8 7}
+.h1{font:700 38px 'Segoe UI',Arial,sans-serif}.h2{font:700 19px 'Segoe UI',Arial,sans-serif}.body{font:400 16px 'Segoe UI',Arial,sans-serif}.small{font:600 12px 'Segoe UI',Arial,sans-serif;letter-spacing:1.2px;text-transform:uppercase}.tiny{font:400 13px 'Segoe UI',Arial,sans-serif}
+</style><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#00675f"/></marker></defs>
+<rect width="1600" height="980" fill="#f7faf9"/>
+<text x="70" y="66" class="small teal">SYSTEM ARCHITECTURE · AI GOVERNANCE</text>
+<text x="70" y="116" class="h1 ink">AI proposes. Controls decide. Humans authorize.</text>
+<text x="70" y="150" class="body muted">The public edition is offline. Historical integrations are evidence of prior feasibility, not a runnable execution chain.</text>
+
+<rect x="70" y="185" width="430" height="350" rx="12" class="external"/>
+<text x="100" y="219" class="small muted">A · HISTORICAL INTEGRATION EVIDENCE</text><text x="100" y="245" class="tiny muted">Unavailable in the runnable public edition</text>
+<rect x="100" y="270" width="370" height="66" rx="8" class="box"/><text x="122" y="297" class="h2 ink">Gmail</text><text x="122" y="320" class="tiny muted">Historical intake and correspondence</text>
+<rect x="100" y="354" width="370" height="66" rx="8" class="box"/><text x="122" y="381" class="h2 ink">OpenAI Responses</text><text x="122" y="404" class="tiny muted">Historical structured extraction and investigation</text>
+<rect x="100" y="438" width="370" height="66" rx="8" class="box"/><text x="122" y="465" class="h2 ink">Airwallex sandbox</text><text x="122" y="488" class="tiny muted">Restricted historical transfer observation</text>
+<path d="M500 360 H560" class="dashed"/>
+
+<rect x="580" y="185" width="950" height="350" rx="12" class="auto"/>
+<text x="610" y="219" class="small teal">B · RUNNABLE OFFLINE APPLICATION</text><text x="610" y="245" class="tiny muted">Synthetic replay · recorded extraction · scripted investigation · mock payment lifecycle</text>
+<rect x="610" y="270" width="230" height="72" rx="8" class="box"/><text x="630" y="298" class="h2 ink">Synthetic documents</text><text x="630" y="321" class="tiny muted">Invoice · PO · contract · receipt</text>
+<path d="M860 306 H900" class="arrow"/>
+<rect x="920" y="270" width="250" height="72" rx="8" class="auto"/><text x="940" y="298" class="h2 ink">Extraction + investigation</text><text x="940" y="321" class="tiny muted">Advice and citations only</text>
+<path d="M1190 306 H1230" class="arrow"/>
+<rect x="1250" y="270" width="250" height="72" rx="8" class="control"/><text x="1270" y="298" class="h2 ink">Deterministic controls</text><text x="1270" y="321" class="tiny muted">Scope · amounts · states · idempotency</text>
+<path d="M750 342 V390" class="arrow"/>
+<path d="M1375 342 V370 H900 V390" class="arrow"/>
+<rect x="610" y="400" width="390" height="100" rx="8" class="box"/><text x="635" y="430" class="h2 ink">Payables Desk user interface</text><text x="635" y="456" class="tiny muted">Shows evidence, holds and next actions</text><text x="635" y="478" class="tiny muted">Human decisions return through this surface</text>
+<path d="M1020 450 H1060" class="arrow"/>
+<rect x="1080" y="400" width="190" height="100" rx="8" class="human"/><text x="1098" y="430" class="h2 ink">Human decisions</text><text x="1098" y="456" class="tiny muted">Evidence / exception</text><text x="1098" y="478" class="tiny muted">Exact payment gate</text>
+<path d="M1290 450 H1330" class="arrow"/>
+<rect x="1350" y="400" width="150" height="100" rx="8" class="control"/><text x="1368" y="430" class="h2 ink">Mock payment</text><text x="1368" y="456" class="tiny muted">Monitor</text><text x="1368" y="478" class="tiny muted">Reconcile</text>
+
+<rect x="70" y="580" width="700" height="250" rx="12" class="control"/>
+<text x="100" y="614" class="small teal">C · PERSISTENCE AND TRANSACTIONAL CONTROLS</text><text x="100" y="650" class="h2 ink">SQLite supports the workflow</text>
+<text x="100" y="682" class="tiny muted">Invoices · evidence records · approval snapshots · payment attempts</text><text x="100" y="710" class="tiny muted">Audit history · versioned business events · provider references</text><text x="100" y="738" class="tiny muted">Atomic state transitions and rollback on failure</text>
+<text x="100" y="782" class="small teal">CONTROL BOUNDARY</text><text x="270" y="782" class="tiny muted">Approval fields are revalidated before payment preparation.</text>
+<path d="M800 535 V580" class="arrow"/>
+<rect x="830" y="580" width="700" height="250" rx="12" class="human"/>
+<text x="860" y="614" class="small teal">D · GOVERNANCE BOUNDARY</text><text x="860" y="650" class="h2 ink">AI has no payment authority</text>
+<text x="860" y="682" class="tiny muted">Model output is untrusted advice; Python rules enforce release gates.</text><text x="860" y="710" class="tiny muted">Human approval binds invoice, beneficiary, account, amount and currency.</text><text x="860" y="738" class="tiny muted">Demo identities and supplier-bank attestations are simulated.</text><text x="860" y="766" class="tiny muted">Audit history is not tamper-proof; production segregation of duties is not implemented.</text>
+<path d="M1180 535 V580" class="dashed"/><text x="1195" y="565" class="tiny muted">decision returns to UI</text>
+<rect x="70" y="870" width="1460" height="55" rx="10" class="future"/><text x="100" y="902" class="small teal">FUTURE MODULE 2</text><text x="300" y="902" class="tiny muted">Accounting recognition, journals, GL mapping and ERP integration are outside the current boundary.</text>
+<text x="800" y="957" text-anchor="middle" class="tiny muted">PUBLIC MODE · no network transport · no credentials · synthetic replay only</text>
+</svg>

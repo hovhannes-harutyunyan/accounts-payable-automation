@@ -1,0 +1,31 @@
+{% if (delivery_required and not needs_supplier and not r.superseded) or receipt %}
+<section class="card action" id="goods-receipt"><div class="cardhead"><h2>Goods receipt</h2><span class="pill {{'green' if receipt and receipt.registered_at and not delivery_required else 'amber'}}">{{'Verified and registered' if receipt and receipt.registered_at and not delivery_required else 'On hold'}}</span></div>
+<div class="content"><p>{{r.number}} · <a href="/invoice/{{r.id}}/document/order">{{data.po_number}}</a> · <a href="/invoice/{{r.id}}/document/contract">Delivery terms</a></p>
+{% if proposal_data and proposal_data.reported_receipt %}<p>Invoice reference · {{proposal_data.reported_receipt}} · supplier-reported</p>{% endif %}
+{% if delivery_required and not invoice and not (receipt and receipt.registered_at) %}
+<form method="post" action="/invoice/{{r.id}}/recheck-receipts"><input type="hidden" name="csrf" value="{{session.csrf}}"><button>Recheck receiving records</button></form>
+{% if receipt_warning %}<p class="notice">{{receipt_warning}}</p>{% elif receipt_search and not receipt %}<p>{{receipt_search.outcome}}</p>{% endif %}
+{% endif %}
+{% if receipt %}
+{% set facts=receipt.facts|unpack %}
+<a class="file" href="/invoice/{{r.id}}/receipt/{{receipt.id}}" target="_blank" rel="noopener">{{facts.receipt}} · Receipt PDF ↗</a>
+{% if facts.repository_path %}<small>Receiving repository · {{facts.repository_path}}</small><p>{{facts.supplier}} · {{facts.receipt}}</p>{% endif %}
+<p>Received {{facts.date}} · {{facts.po}}</p>
+{% if not receipt.registered_at and not receipt_warning and authority %}<p class="notice">{{"Buyer confirmed. Review the source and register the evidence as AP." if receipt.buyer else "Document matched. Independent buyer confirmation is required before registration."}}</p>{% endif %}
+{% for line in facts['items'] %}<div class="ev"><b>{{line.sku}} · {{line.quantity}} received</b> · {{ "previous comparison" if receipt_warning else "matches invoice and PO" }}<small>Page {{line.page}} · {{line.quote}}</small></div>{% endfor %}
+{% if receipt.buyer %}<p>Buyer confirmation · {{receipt.buyer}} · {{receipt.confirmed_at|local}}</p>{% endif %}
+{% if receipt.registered_at %}<p>Registration recorded {{receipt.registered_at|local}}.</p>{% if delivery_required %}<p class="notice">The registered evidence no longer passes validation. Review the source and authority.</p>{% endif %}
+{% elif authority and not receipt_warning %}
+<form method="post" action="/invoice/{{r.id}}/{{'register-receipt' if receipt.buyer else 'confirm-receipt'}}">
+<input type="hidden" name="csrf" value="{{session.csrf}}"><input type="hidden" name="token" value="{{receipt.token}}">
+{% if receipt.buyer %}<label class="check"><input type="checkbox" required autocomplete="off" name="confirm" value="yes">As AP reviewer, I checked the receipt, buyer confirmation and matching quantities.</label><button class="primary">Register receipt and revalidate</button>
+{% else %}<p>Designated demo buyer · {{authority.address}}. Account selection is unavailable offline.</p>
+<label class="check"><input type="checkbox" required autocomplete="off" name="confirm" value="yes">As the authorized buyer, I independently confirm receipt and acceptance of these items on the stated date.</label><button>Confirm as buyer (simulation)</button>{% endif %}</form>
+{% endif %}{% endif %}
+{% if not authority %}<p>Purchasing must designate an authorized buyer for this invoice and PO.</p>
+{% elif not receipt or not receipt.registered_at %}
+{% if not receipt %}<p>Place the receiving PDF in <b>documents/receipts</b>. The next intake poll checks the folder automatically.</p>{% endif %}
+<details><summary>Upload a receipt manually</summary>
+<p>Choose the internal receiving PDF showing receipt number, PO, receipt date, item codes and quantities received. Uploading it starts a comparison only.</p>
+<form method="post" enctype="multipart/form-data" action="/invoice/{{r.id}}/submit-receipt"><input type="hidden" name="csrf" value="{{session.csrf}}"><label>Goods receipt PDF<input type="file" name="pdf" accept="application/pdf" required></label><button class="primary">Compare receipt with invoice and PO</button></form>
+</details>{% endif %}</div></section>{% endif %}

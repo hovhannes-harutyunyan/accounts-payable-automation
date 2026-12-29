@@ -1,0 +1,19 @@
+{
+  "number": "PO-2407",
+  "contract_number": "CT-11",
+  "supplier": "Nordlicht Musterbedarf GmbH",
+  "currency": "EUR",
+  "amount_minor": 4760,
+  "lines": [
+    {
+      "sku": "PAD-A5",
+      "quantity": 10,
+      "unit_minor": 320
+    },
+    {
+      "sku": "CLIP-50",
+      "quantity": 4,
+      "unit_minor": 200
+    }
+  ]
+}

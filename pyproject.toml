@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "accounts-payable-agent"
+version = "0.1.0"
+description = "Accounts Payable Automation & Financial Controls | offline portfolio"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["pypdf==6.21.4", "reportlab==5.1.0", "Flask==3.1.3", "waitress==3.0.2", "tzdata==2026.6"]
+
+[tool.setuptools]
+packages = ["ap_agent"]
+
+[tool.setuptools.package-data]
+ap_agent = ["schema.sql", "templates/*.html", "static/*.css", "static/*.js"]

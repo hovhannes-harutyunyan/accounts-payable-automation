@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980" role="img" aria-labelledby="title desc">
+<title id="title">Evidence gates keep unresolved invoice exceptions out of payment review</title>
+<desc id="desc">Business process and financial controls map showing routine, commercial-exception and supplier-bank paths converging only after applicable controls pass.</desc>
+<defs><style>
+.ink{fill:#122e47}.muted{fill:#526b77}.teal{fill:#00675f}.arrow{stroke:#00675f;stroke-width:3;fill:none;marker-end:url(#arr)}.dashed{stroke:#8ea5bd;stroke-width:2;stroke-dasharray:7 7;fill:none}
+.box{fill:#fff;stroke:#c9d8dc;stroke-width:2}.auto{fill:#e8f2f1;stroke:#8ebbb6;stroke-width:2}.human{fill:#fff4dc;stroke:#d9ad58;stroke-width:2}.control{fill:#e9eef5;stroke:#8ea5bd;stroke-width:2}.future{fill:#f4f5f6;stroke:#aab5bb;stroke-width:2;stroke-dasharray:8 7}
+.h1{font:700 36px 'Segoe UI',Arial,sans-serif}.h2{font:700 19px 'Segoe UI',Arial,sans-serif}.body{font:400 16px 'Segoe UI',Arial,sans-serif}.small{font:600 12px 'Segoe UI',Arial,sans-serif;letter-spacing:1.2px;text-transform:uppercase}.tiny{font:400 13px 'Segoe UI',Arial,sans-serif}
+</style><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#00675f"/></marker></defs>
+<rect width="1600" height="980" fill="#f7faf9"/>
+<text x="70" y="66" class="small teal">BUSINESS PROCESS · FINANCIAL CONTROL DESIGN</text>
+<text x="70" y="116" class="h1 ink">Evidence gates keep unresolved invoice exceptions out of payment review.</text>
+<text x="70" y="150" class="body muted">Routine work can progress. Commercial and supplier-bank findings need their own evidence and human decisions.</text>
+
+<rect x="70" y="185" width="1460" height="145" rx="12" class="auto"/>
+<text x="100" y="219" class="small teal">01 · INTAKE AND VALIDATION</text>
+<g transform="translate(100,242)">
+ <rect width="280" height="62" rx="8" class="box"/><text x="18" y="27" class="h2 ink">Invoice intake</text><text x="18" y="49" class="tiny muted">PDF, envelope, source digest</text>
+ <path d="M300 31 H350" class="arrow"/>
+ <rect x="370" width="280" height="62" rx="8" class="box"/><text x="388" y="27" class="h2 ink">Match purchasing records</text><text x="388" y="49" class="tiny muted">Supplier · PO · contract · receipt</text>
+ <path d="M670 31 H720" class="arrow"/>
+ <rect x="740" width="280" height="62" rx="8" class="control"/><text x="758" y="27" class="h2 ink">Deterministic checks</text><text x="758" y="49" class="tiny muted">Cents · tax · duplicates · identity</text>
+ <path d="M1040 31 H1090" class="arrow"/>
+ <rect x="1110" width="250" height="62" rx="8" class="human"/><text x="1128" y="27" class="h2 ink">Findings classified</text><text x="1128" y="49" class="tiny muted">Routine or hold for resolution</text>
+</g>
+
+<text x="70" y="365" class="small teal">02 · DISTINCT RESOLUTION PATHS · AN INVOICE MAY HAVE MORE THAN ONE OPEN FINDING</text>
+<rect x="70" y="385" width="450" height="205" rx="12" class="box"/>
+<text x="98" y="420" class="small teal">ROUTINE INVOICE</text>
+<rect x="98" y="442" width="180" height="72" rx="8" class="auto"/><text x="116" y="473" class="h2 ink">Validation passed</text><text x="116" y="496" class="tiny muted">No material findings</text>
+<path d="M292 478 H342" class="arrow"/>
+<rect x="362" y="442" width="130" height="72" rx="8" class="control"/><text x="380" y="473" class="h2 ink">Permitted</text><text x="380" y="496" class="tiny muted">to review</text>
+<text x="98" y="554" class="tiny muted">Still requires separate exact-instruction authorization.</text>
+
+<rect x="575" y="385" width="450" height="205" rx="12" class="human"/>
+<text x="603" y="420" class="small teal">COMMERCIAL EXCEPTION</text>
+<rect x="603" y="442" width="180" height="72" rx="8" class="auto"/><text x="621" y="473" class="h2 ink">Investigate</text><text x="621" y="496" class="tiny muted">AI proposes evidence</text>
+<path d="M797 478 H847" class="arrow"/>
+<rect x="867" y="442" width="130" height="72" rx="8" class="control"/><text x="879" y="466" class="h2 ink">Register +</text><text x="879" y="488" class="h2 ink">validate</text>
+<text x="603" y="548" class="tiny muted">Unsupported / rejected → On hold</text><text x="603" y="570" class="tiny muted">Supported + accepted → eligible for review</text>
+
+<rect x="1080" y="385" width="450" height="205" rx="12" class="control"/>
+<text x="1108" y="420" class="small teal">SUPPLIER BANK DISCREPANCY</text>
+<rect x="1108" y="442" width="180" height="72" rx="8" class="box"/><text x="1126" y="473" class="h2 ink">Mismatch</text><text x="1126" y="496" class="tiny muted">Keep destination blocked</text>
+<path d="M1302 478 H1352" class="arrow"/>
+<rect x="1372" y="442" width="130" height="72" rx="8" class="human"/><text x="1384" y="466" class="h2 ink">Correct or</text><text x="1384" y="488" class="h2 ink">verify</text>
+<text x="1108" y="548" class="tiny muted">Corrected invoice → match verified account</text><text x="1108" y="570" class="tiny muted">Genuine change → simulated independent control</text>
+
+<path d="M295 590 V635 H520" class="arrow"/><path d="M800 590 V635" class="arrow"/><path d="M1305 590 V635 H1080" class="arrow"/>
+<rect x="520" y="635" width="560" height="75" rx="12" class="human"/>
+<text x="800" y="666" text-anchor="middle" class="h2 ink">Applicable findings resolved and accepted</text>
+<text x="800" y="691" text-anchor="middle" class="tiny muted">Commercial acceptance is not payment authorization · bank controls must pass</text>
+<path d="M800 710 V742" class="arrow"/>
+<rect x="520" y="750" width="260" height="82" rx="10" class="control"/><text x="550" y="784" class="h2 ink">Payment Review</text><text x="550" y="808" class="tiny muted">Ready for exact instruction</text>
+<path d="M800 791 H835" class="arrow"/>
+<rect x="855" y="750" width="260" height="82" rx="10" class="human"/><text x="879" y="784" class="h2 ink">Human authorization</text><text x="879" y="808" class="tiny muted">Invoice · beneficiary · amount · currency</text>
+<path d="M1135 791 H1170" class="arrow"/>
+<rect x="1190" y="750" width="340" height="82" rx="10" class="box"/><text x="1215" y="784" class="h2 ink">Simulated monitor</text><text x="1215" y="808" class="tiny muted">Provider status ≠ confirmed settlement</text>
+
+<rect x="70" y="850" width="1460" height="58" rx="10" class="control"/>
+<text x="100" y="877" class="small teal">CROSS-PROCESS CAPABILITIES</text><text x="390" y="883" class="tiny muted">Evidence provenance · audit history · SQLite transactions · versioned business events · rollback on failure</text>
+<rect x="70" y="925" width="1460" height="30" rx="5" class="future"/><text x="800" y="946" text-anchor="middle" class="tiny muted">FUTURE MODULE 2 · Accounting recognition, journals and ledger posting are outside this prototype and do not follow automatically from payment.</text>
+</svg>

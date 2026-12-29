@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accounts Payable Automation &amp; Financial Controls | Hovhannes Harutyunyan</title>
+<meta name="description" content="A finance transformation case study in invoice review, exception resolution and controlled payments. Synthetic operating examples with a separately documented sandbox test.">
+<link rel="stylesheet" href="case.css">
+</head>
+<body>
+<a href="#overview" class="skip">Skip to the case</a>
+<header><div class="wrap">
+<a class="brand" href="#overview">Payables <span>Finance automation</span></a>
+<nav aria-label="Case study"><a href="#overview" aria-current="location">Overview</a><a href="#operations">Operations</a><a href="#controls">Controls</a><a href="#ai">Responsible AI</a><a href="#implementation">Implementation</a></nav>
+</div></header>
+<main>
+<section id="overview"><div class="wrap hero">
+<div><div class="kicker"><b>01</b> Executive case study · Synthetic demonstration</div>
+<h1>From manual invoice processing to intelligent, exception-driven accounts payable.</h1>
+<p class="subtitle">Module 1 — AI-Assisted Invoice and Payment Automation</p>
+<p class="lead">Accounts payable teams often work across fragmented invoice, purchasing and supplier records, creating manual matching effort, slow exception resolution and avoidable payment risk.</p>
+<p>I designed and built Payables Desk as a working prototype for an exception-driven AP operating model, combining deterministic financial validation with AI-assisted investigation and explicit human control over payment decisions.</p>
+<div class="capabilities"><div><small>Automate</small><span>Intake, matching and deterministic validation.</span></div><div><small>Investigate</small><span>Evidence-led exceptions and institutional memory.</span></div><div><small>Control</small><span>Human decisions, authorization and audit history.</span></div></div>
+<a class="primary" href="#operations">See the operating model <span>→</span></a>
+<p class="byline"><strong>Hovhannes Harutyunyan · INSEAD MBA</strong><br> Strategic Finance, FP&amp;A &amp; AI Automation</p></div>
+<div class="showcase"><div class="tagline">PAYABLES DESK <span>Operational visibility &nbsp; / &nbsp; differentiated paths</span></div>
+<figure><a class="preview" href="demo/screenshots/inbox.png" aria-label="Enlarge Payables Desk inbox showing differentiated processing paths"><img src="demo/screenshots/inbox.png" alt="Payables Desk inbox showing differentiated processing paths"></a><figcaption>Routine flow, exception review and payment review in one workspace<a href="demo/screenshots/inbox.png">Enlarge ↗</a></figcaption></figure>
+</div></div></section>
+<section id="operations"><div class="wrap">
+<div class="kicker"><b>02</b> Intelligent operations</div>
+<h2>Automate routine processing.<br> Direct human attention towards <em>exceptions.</em></h2>
+<div class="pair wide artifact-card operating-map"><div><small>Redesigned operating model &nbsp; / &nbsp; Control map</small><h3>Routine invoices move quickly; exceptions meet an evidence gate.</h3><p>The model separates routine validation from commercial resolution and supplier-bank controls. Only applicable findings that are supported and appropriately accepted can converge on Payment Review; exact payment authorization remains separate.</p><div class="links"><a href="docs/artifacts/business-process-controls.svg">Open editable SVG ↗</a><a href="docs/artifacts/business-process-controls.pdf">Open PDF ↗</a></div></div><figure><a class="preview" href="docs/artifacts/business-process-controls.png" aria-label="Enlarge Business Process and Financial Controls Map"><img src="docs/artifacts/business-process-controls.png" alt="Business Process and Financial Controls Map"></a><figcaption>Business process and financial controls map<a href="docs/artifacts/business-process-controls.png">Enlarge ↗</a></figcaption></figure></div>
+<div class="capability-grid"><small>Core operational capabilities</small><div class="case"><h3>Routine invoice validation</h3><p>Match invoice information against purchasing and approved supplier records, run deterministic checks and route eligible invoices to Payment Review.</p></div><div class="case"><h3>Intelligent exception management</h3><p>Consolidate findings into actionable business questions, retrieve relevant context and support evidence-based human decisions.</p></div><div class="case"><h3>Controlled invoice correction</h3><p>Process a corrected document without losing the original intake, revision history or invoice identity.</p></div></div>
+<div class="note"><strong>What I would measure in a pilot</strong><span>Balance efficiency and control effectiveness: exception resolution time, repeated evidence requests, unnecessary holds and incorrect releases. The synthetic cases establish no realized savings.</span></div>
+</div></section>
+<section id="controls"><div class="wrap">
+<div class="kicker"><b>03</b> Financial controls · Synthetic demonstrations</div>
+<h2>Material financial risks need distinct evidence gates.</h2>
+<p class="lead">An invoice can be mathematically correct and still be unsafe to pay.</p>
+<div class="pair halves"><article><small>Risk 1 · Incorrect expenditure &nbsp; / &nbsp; demonstration NL-102</small>
+<h3>Authorized terms must support the spend.</h3>
+<p>An arithmetically correct invoice can still exceed approved purchasing terms. The control question is not whether the invoice adds up, but whether the price and quantity were authorized and received.</p>
+<table aria-label="Variance against order"><tbody>
+<tr><td>10 pads × (€3.50 − €3.20)</td><td>€3.00</td></tr>
+<tr><td>2 additional boxes × €2.00</td><td>€4.00</td></tr>
+<tr><td>VAT on the €7.00 increase</td><td>€1.33</td></tr>
+<tr><th scope="row">Gross variance</th><td>€8.33</td></tr></tbody></table>
+<p>The dated price approval covers ten pads on this invoice. Purchasing and receiving confirm six boxes. Deterministic validation preserves the findings; AP checks authority, scope and receipt evidence before making a separate exception decision. Evidence support is not authorization to pay.</p>
+<div class="links"><a href="demo/screenshots/purchasing.png">Purchasing evidence ↗</a><a href="demo/screenshots/decision.png">Human decision ↗</a></div>
+</article>
+<article><small>Risk 2 · Misdirected payments &nbsp; / &nbsp; demonstration NL-103</small><h3>A corrected invoice is not a bank-account change.</h3>
+<figure><a class="preview" href="demo/screenshots/bank.png" aria-label="Enlarge Comparison of NL-103 with a replacement matching the verified account"><img src="demo/screenshots/bank.png" alt="Comparison of NL-103 with a replacement matching the verified account"></a><figcaption>Bank-only correction · before confirmation<a href="demo/screenshots/bank.png">Enlarge ↗</a></figcaption></figure>
+<p>The replacement matches the existing verified account ending 0071. A genuine supplier-master change would require a separate proposal, simulated independent verification, activation and revalidation. These responsibilities are demonstrated here, not independently enforced production controls.</p></article></div>
+<div class="rule"></div>
+<div class="pair"><div><small>Risk 3 · Unauthorized payments &nbsp; / &nbsp; demonstration NL-101</small><h3>Acceptance is not authorization to pay.</h3>
+<p>Payment Review is a workflow stage; payment authorization is a separate decision. Approval binds the invoice revision, supplier, beneficiary, destination, amount and currency. A changed instruction requires fresh approval, and an uncertain submission calls for a lookup using the existing attempt.</p>
+<div class="ledger"><div><span>Beneficiary</span><strong>€47.60</strong></div><div><span>Fee</span><strong>€2.73</strong></div><div><span>Payer total</span><strong>€50.33</strong></div></div>
+<p class="fine"><strong>Historical Airwallex sandbox observation.</strong> Processing and funded. The amounts reconcile. Final settlement remains unconfirmed.</p></div>
+<figure><a class="preview" href="demo/screenshots/authorization.png" aria-label="Enlarge NL-101 payment instruction with the synthetic account masked"><img src="demo/screenshots/authorization.png" alt="NL-101 payment instruction with the synthetic account masked"></a><figcaption>Separate authorization · account masked<a href="demo/screenshots/authorization.png">Enlarge ↗</a></figcaption></figure></div>
+</div></section>
+<section id="ai"><div class="wrap">
+<div class="kicker"><b>04</b> Responsible AI</div>
+<h2>AI investigates. Deterministic controls validate.<br> <em>Humans authorize.</em></h2>
+<div class="pair"><div class="chart"><small>Historical evaluation &nbsp; / &nbsp; reply evidence</small>
+<p class="finding"><strong>Deterministic validation corrected five unsupported AI evidence assessments.</strong></p>
+<div class="barlabel">Raw model assessment <strong>16 / 21</strong></div><div class="bar"><i style="width:76.19%"></i></div>
+<div class="barlabel">After deterministic validation <strong>21 / 21</strong></div><div class="bar good"><i></i></div>
+<table><thead><tr><th>Assessment</th><th>Before</th><th>After</th></tr></thead><tbody><tr><td>Reply evidence</td><td>16 / 21</td><td>21 / 21</td></tr><tr><td>Precedent scope</td><td>4 / 4</td><td>4 / 4</td></tr></tbody></table>
+<p class="fine">Primary result: 21 reply-evidence cases, one saved model response per case, controlled invoice transcription and fixed assessment targets. The four precedent checks passed separately in both conditions.</p><p class="fine">Secondary aggregate: 20 / 25 before validation versus 25 / 25 after validation. This is not general model accuracy or a production reliability claim.</p></div>
+<div><h3>Five responses needed a second check</h3><p>The model accepted a partial receipt, faulty tax arithmetic, a different invoice reference, a supplier claiming buyer authority and an unmet inspection condition. The evidence rules challenged all five.</p>
+<h3>Evidence support still leaves a decision</h3><p>All 25 release probes stayed held. Three legitimate cases needed separately registered purchasing evidence before the human could proceed. Later isolated tests cover that step.</p>
+<h3>A precedent informs the next question</h3><p>A prior price exception can guide another investigation under the same contract. Its invoice-specific approval expires with that case. The next invoice needs fresh proof.</p>
+<a href="evaluation/scorecard.csv">Inspect the 25 outcomes ↗</a></div></div>
+</div></section>
+<section id="implementation"><div class="wrap">
+<div class="kicker"><b>05</b> Implementation</div>
+<h2>One local application keeps the evidence,<br> decision and <em>payment history</em> together.</h2>
+<div class="assurance-grid"><div><small>Regression</small><strong>103 / 103</strong><span>Automated tests passed in the clean publication environment.</span></div><div><small>Offline safety</small><strong>103 / 103</strong><span>Same suite passed with outbound network access denied.</span></div><div><small>Publication scan</small><strong>0 findings</strong><span>Gitleaks reported no findings in the verified public copy.</span></div></div>
+<div class="foundation">Python &amp; Flask &nbsp; · &nbsp; SQLite transactions &nbsp; · &nbsp; Deterministic validation &nbsp; · &nbsp; AI-assisted investigation &nbsp; · &nbsp; Human authorization &nbsp; · &nbsp; Audit history and versioned business events</div>
+<div class="pair wide artifact-card"><div><small>Architecture &nbsp; / &nbsp; Governance boundary</small><h3>AI proposes. Controls decide. Humans authorize.</h3><p>The runnable edition uses synthetic replay, deterministic validation, the Payables Desk interface, human decisions and a mock payment lifecycle. Gmail, OpenAI and Airwallex remain separately documented historical integrations and are unavailable here.</p><div class="links"><a href="docs/artifacts/system-architecture-ai-governance.svg">Open editable SVG ↗</a><a href="docs/artifacts/system-architecture-ai-governance.pdf">Open PDF ↗</a></div></div><figure><a class="preview" href="docs/artifacts/system-architecture-ai-governance.png" aria-label="Enlarge System Architecture and AI Governance Map"><img src="docs/artifacts/system-architecture-ai-governance.png" alt="System Architecture and AI Governance Map"></a><figcaption>System architecture and AI governance map<a href="docs/artifacts/system-architecture-ai-governance.png">Enlarge ↗</a></figcaption></figure></div>
+<div class="pair end"><div><h3>Run the offline demonstration</h3>
+<p>From a local copy with Python 3.12, create a virtual environment and install the pinned dependencies. Disconnect before launching if you wish. The replay has no external service clients.</p>
+<pre><code>python -m pip install -r requirements.lock.txt
+python -m demo</code></pre>
+<p class="fine">Open 127.0.0.1:8750 locally. Temporary session only. Start with the evidence on NL-102. The figures above are recorded verification evidence, not newly executed tests in this editorial pass.</p>
+</div><div><h3>Where the demonstration stops</h3>
+<p>Different invoice numbers can conceal economic duplicates. The workflow does not enforce cumulative PO consumption. Roles and bank attestations are simulated. Local audit history is editable by a database administrator.</p>
+<p>Only the mock demonstrates final reconciliation. Historical provider funding is insufficient to confirm settlement. Accounting recognition, journals and ledger integration are planned for Module 2.</p>
+<a href="#overview">Back to overview ↑</a></div></div>
+</div></section></main>
+<footer><div class="wrap">Hovhannes Harutyunyan &nbsp; · &nbsp; Finance transformation <span>Module 1 &nbsp; / &nbsp; Synthetic demonstration</span></div></footer>
+<dialog aria-labelledby="caption"><div><strong id="caption"></strong><button type="button" id="close">Close ×</button></div><div class="zoom"><img alt=""></div></dialog>
+<script src="case.js"></script></body></html>

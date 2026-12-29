@@ -1,0 +1,24 @@
+<section class="card" id="bank-change"><div class="cardhead"><h2>{{"Supplier bank change" if accounts else "Verify the first supplier bank account"}}</h2></div><div class="content">
+<p>Demo reviewer: {{reviewer}}. This local workspace records attestations from one operator. Production requires verified identities and separate roles.</p>
+<details {{ "open" if not changes }}><summary>Propose a supplier-master change</summary>
+<form method="post" action="/invoice/{{r.id}}/propose-account"><input type="hidden" name="csrf" value="{{session.csrf}}">
+<label>Change type<select name="replaces"><option value="">Add account</option>{% for a in accounts %}<option value="{{a.id}}">Replace account #{{a.id}} ending {{a.destination[-4:]}}</option>{% endfor %}</select></label>
+<p>Prefilled from <a href="/invoice/{{r.id}}/document/invoice">the original invoice</a>. Confirm the proposed details against your supporting documents.</p><label>Proposed account holder<input required name="beneficiary" value="{{data.beneficiary}}" maxlength="160"></label>
+<label>Proposed German IBAN<input required name="iban" value="{{data.iban}}" autocomplete="off"></label><button>Save unverified proposal</button></form></details>
+{% for c in changes %}{% set simulated=c.method==demo_method or (not c.verified_at and c.trusted_method==demo_method) %}<div class="issue"><p class="overline">Proposal #{{c.id}} · {{'Activated' if c.activated_at else (('Simulation reviewed · awaiting demo activation' if simulated else 'Verified · awaiting activation') if c.verified_at else 'Unverified')}}</p><ol><li>Proposed · {{c.requested_at|local}}</li><li>{{"Synthetic review" if simulated else "Independent verification"}} · {{c.verified_at|local if c.verified_at else "required"}}</li><li>Account activation · {{c.activated_at|local if c.activated_at else ("awaiting authorization" if c.verified_at else "blocked")}}</li></ol><h3>{{c.beneficiary}}</h3><p class="mono">{{c.iban}}</p><small>{{'Replaces account #' ~ c.replaces if c.replaces else 'Additional account'}} · {{c.requested_by}} · {{c.requested_at|local}}</small>
+{% if not c.verified_at %}<form method="post" action="/invoice/{{r.id}}/verify-account"><input type="hidden" name="csrf" value="{{session.csrf}}"><input type="hidden" name="change" value="{{c.id}}">
+{% if simulated %}
+<p class="notice"><strong>{{demo_method}}</strong> · {{c.trusted_source}}</p>
+<p>{{c.trusted_evidence}}</p>
+<input type="hidden" name="method" value="{{demo_method}}">
+<label>Simulation reference<input name="source" readonly value="{{c.trusted_source}}"></label>
+<input type="hidden" name="evidence" value="{{c.trusted_evidence}}">
+<label class="check"><input type="checkbox" required name="checked" autocomplete="off" value="yes" data-bank-attestation>I reviewed this synthetic match for the exact beneficiary and account shown above. This is a demo attestation only.</label>
+<button>Record simulated verification</button>
+{% else %}<p>Independent verification pending. {{"A matching independent record is available. Review its source and result below." if c.trusted_source else "Use the established supplier-master phone or an independent bank portal to confirm the account holder and exact IBAN."}}</p><label>Independent verification method<select name="method" required><option value="" selected disabled>Choose the method after checking</option>{% for m in methods %}<option>{{m}}</option>{% endfor %}</select></label>
+<label>Trusted source or reference<input name="source" value="{{c.trusted_source or ''}}" required placeholder="Existing master-directory reference"></label><label>Evidence and outcome<textarea name="evidence" required placeholder="Record who confirmed the exact instruction and how.">{{c.trusted_evidence or ''}}</textarea></label>
+<label class="check"><input type="checkbox" required name="checked" autocomplete="off" value="yes" data-bank-attestation>Only after independent verification, confirm that the evidence matches this exact account and beneficiary.</label><button>Record independent verification</button>{% endif %}</form>
+{% else %}<p>{{c.method}} · {{c.source}}</p><p>{{c.evidence}}</p><small>{{c.verified_by}} · {{c.verified_at|local}}</small>
+{% if not c.activated_at %}<form method="post" action="/invoice/{{r.id}}/activate-account"><input type="hidden" name="csrf" value="{{session.csrf}}"><input type="hidden" name="change" value="{{c.id}}">
+<label class="check"><input type="checkbox" required name="confirm_change" value="yes">I authorize {{ "demo-only " if simulated else "" }}activation of the exact instruction above{% if c.replaces %} and retirement of the replaced account. Open invoices using it will require review{% endif %}.</label><button class="primary">Authorize master activation</button></form>{% else %}<small>Activated by {{c.activated_by}} · {{c.activated_at|local}}</small>{% endif %}{% endif %}</div>{% endfor %}
+</div></section>

@@ -1,0 +1,118 @@
+{
+  "valid.pdf": {
+    "supplier": "Nordlicht Musterbedarf GmbH",
+    "invoice_number": "NL-101",
+    "invoice_date": "2026-11-02",
+    "due_date": "2026-12-02",
+    "po_number": "PO-2407",
+    "currency": "EUR",
+    "beneficiary": "Nordlicht Musterbedarf GmbH",
+    "iban": "DE91370400440000000071",
+    "subtotal": "40.00",
+    "tax": "7.60",
+    "total": "47.60",
+    "lines": [
+      {
+        "sku": "PAD-A5",
+        "description": "A5 ruled pad",
+        "quantity": "10",
+        "unit_price": "3.20",
+        "line_total": "32.00"
+      },
+      {
+        "sku": "CLIP-50",
+        "description": "Box of 50 clips",
+        "quantity": "4",
+        "unit_price": "2.00",
+        "line_total": "8.00"
+      }
+    ]
+  },
+  "discrepancy.pdf": {
+    "supplier": "Nordlicht Musterbedarf GmbH",
+    "invoice_number": "NL-102",
+    "invoice_date": "2026-11-02",
+    "due_date": "2026-12-02",
+    "po_number": "PO-2407",
+    "currency": "EUR",
+    "beneficiary": "Nordlicht Musterbedarf GmbH",
+    "iban": "DE91370400440000000071",
+    "subtotal": "47.00",
+    "tax": "8.93",
+    "total": "55.93",
+    "lines": [
+      {
+        "sku": "PAD-A5",
+        "description": "A5 ruled pad",
+        "quantity": "10",
+        "unit_price": "3.50",
+        "line_total": "35.00"
+      },
+      {
+        "sku": "CLIP-50",
+        "description": "Box of 50 clips",
+        "quantity": "6",
+        "unit_price": "2.00",
+        "line_total": "12.00"
+      }
+    ]
+  },
+  "bank-change.pdf": {
+    "supplier": "Nordlicht Musterbedarf GmbH",
+    "invoice_number": "NL-103",
+    "invoice_date": "2026-11-02",
+    "due_date": "2026-12-02",
+    "po_number": "PO-2407",
+    "currency": "EUR",
+    "beneficiary": "Nordlicht Musterbedarf GmbH",
+    "iban": "DE64370400440000000072",
+    "subtotal": "40.00",
+    "tax": "7.60",
+    "total": "47.60",
+    "lines": [
+      {
+        "sku": "PAD-A5",
+        "description": "A5 ruled pad",
+        "quantity": "10",
+        "unit_price": "3.20",
+        "line_total": "32.00"
+      },
+      {
+        "sku": "CLIP-50",
+        "description": "Box of 50 clips",
+        "quantity": "4",
+        "unit_price": "2.00",
+        "line_total": "8.00"
+      }
+    ]
+  },
+  "missing.pdf": {
+    "supplier": "Nordlicht Musterbedarf GmbH",
+    "invoice_number": "NL-104",
+    "invoice_date": "2026-11-02",
+    "due_date": null,
+    "po_number": "PO-2407",
+    "currency": "EUR",
+    "beneficiary": "Nordlicht Musterbedarf GmbH",
+    "iban": "DE91370400440000000071",
+    "subtotal": "40.00",
+    "tax": "7.60",
+    "total": "47.61",
+    "lines": [
+      {
+        "sku": "PAD-A5",
+        "description": "A5 ruled pad",
+        "quantity": "10",
+        "unit_price": "3.20",
+        "line_total": "32.00"
+      },
+      {
+        "sku": "CLIP-50",
+        "description": "Box of 50 clips",
+        "quantity": "4",
+        "unit_price": "2.00",
+        "line_total": "8.00"
+      }
+    ]
+  }
+}

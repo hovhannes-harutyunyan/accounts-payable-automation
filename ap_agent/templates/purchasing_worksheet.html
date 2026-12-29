@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<a href="/invoice/{{r.id}}?view=exceptions">← {{r.number}}</a>
+<div class="pagehead"><div><p class="overline">Independent purchasing review</p><h1>{{r.number}} · evidence worksheet</h1></div></div>
+<section class="card"><div class="content"><p>Purchasing must compare the entire correspondence with its independently held originals, verify authority and record any restrictions. Saving this worksheet produces a local file. Registration requires publication by the trusted purchasing custodian.</p>
+<form id="worksheet" data-name="{{packet.identity}}.json"><input type="hidden" id="source-invoice" value="{{packet.worksheet.invoice_hash}}"><input type="hidden" id="source-thread" value="{{packet.messages|tojson|forceescape}}">
+<label>Independent review reference<input required name="reference"></label>
+{% for doc in packet.documents %}{% set draft=packet.worksheet.documents[doc.hash] %}<fieldset data-document="{{doc.hash}}"><legend>{{doc.name}}</legend><a href="/invoice/{{r.id}}/reply/{{doc.reply}}" target="_blank">Original reply and attachments</a>
+<label>Disposition<select required name="disposition"><option value="">Awaiting verification</option><option value="verified">Verified against purchasing originals</option><option value="irrelevant">Unrelated document</option></select></label>
+<label>Reason for excluding an unrelated document<input name="reason"></label><label>Purchasing mandate ID<input type="number" min="1" name="mandate" value="{{draft.mandate_id or ''}}"></label>
+{% for k,v in draft.terms.items() %}<label>{{k}}<input data-term="{{k}}" value="{{v}}"></label>{% endfor %}</fieldset>{% endfor %}
+<label class="check"><input required type="checkbox">I checked the original correspondence, dates, spending mandate, outstanding conditions and contrary evidence against independent records.</label><button>Download purchasing confirmation</button></form></div></section><script src="/static/worksheet.js" defer></script>{% endblock %}

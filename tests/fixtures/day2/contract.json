@@ -1,0 +1,9 @@
+{
+  "number": "CT-11",
+  "supplier": "Nordlicht Musterbedarf GmbH",
+  "currency": "EUR",
+  "prices": {
+    "PAD-A5": 320,
+    "CLIP-50": 200
+  }
+}

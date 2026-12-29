@@ -1,0 +1,26 @@
+<section class="card" id="clarification"><div class="cardhead"><h2>Clarification &amp; replies</h2></div>
+<div class="content">
+{% if not config.OFFLINE and not invoice and not r.superseded and investigation %}
+{% if contacts %}
+<details {{'open' if not requests}}><summary>Prepare a clarification</summary>
+<form method="post" action="/invoice/{{r.id}}/draft"><input type="hidden" name="csrf" value="{{session.csrf}}"><input type="hidden" name="investigation" value="{{investigation.id}}"><input type="hidden" name="mode" value="agent">
+<p>{{'Ask the trusted supplier contact for supporting documents. Independent verification is still required.' if bank_hold else 'Draft a targeted request using the current investigation and trusted contacts.'}}</p>
+<label>Recipient<select name="role"><option value="">Recommended contact</option>{% for a in contacts if not bank_hold or a.role=="supplier" %}<option value="{{a.role}}">{{a.role|capitalize}}</option>{% endfor %}</select></label><button>Prepare agent-assisted draft</button></form>
+<details><summary>Write a manual message</summary><form method="post" action="/invoice/{{r.id}}/draft"><input type="hidden" name="csrf" value="{{session.csrf}}"><input type="hidden" name="investigation" value="{{investigation.id}}"><input type="hidden" name="mode" value="manual">
+<label>Trusted test contact<select name="role">{% for a in contacts if not bank_hold or a.role=='supplier' %}<option value="{{a.role}}">{{a.role|capitalize}} · {{a.address}}</option>{% endfor %}</select></label>
+<label>Message<textarea name="body" rows="5" maxlength="12000" required></textarea></label><button>Save draft for review</button></form></details></details>
+{% else %}<p>Designate a synthetic test contact before preparing mail.</p>{% endif %}{% endif %}
+{% for c in requests %}{% if not loop.first or invoice %}<details><summary>{{c.subject}} · {{c.state}}</summary>{% endif %}<div class="ev"><p class="overline">{{c.mode}} · {{'Delivery unconfirmed' if c.state=='sending' else c.state}}</p>
+<h3>{{c.subject}}</h3><small>{{c.role|capitalize}} · {{c.recipient}} · Request #{{c.id}} / investigation #{{c.investigation_id}}</small>
+{% if c.state=='draft' and not invoice and not r.superseded and investigation and investigation.id==c.investigation_id %}
+<form method="post" action="/invoice/{{r.id}}/send"><input type="hidden" name="csrf" value="{{session.csrf}}"><input type="hidden" name="request_id" value="{{c.id}}">
+<label>Review and edit message<textarea required name="body" rows="8" maxlength="12000">{{c.body}}</textarea></label>
+<label class="check"><input type="checkbox" name="authorize_send" value="yes" required>I authorize sending this exact message to the displayed test recipient.</label>
+<button class="primary">Send via Gmail</button></form>
+{% else %}<details><summary>Message</summary><p class="mailtext">{{c.body}}</p>{% if c.authorized_by %}<small>{{c.authorized_by}} · {{c.authorized_at|local}}</small>{% endif %}</details>{% endif %}</div>{% if not loop.first or invoice %}</details>{% endif %}{% endfor %}
+{% if obsolete_drafts %}<details><summary>Earlier drafts ({{obsolete_drafts|length}})</summary>{% for c in obsolete_drafts %}<details><summary>{{c.subject}} · Request #{{c.id}}</summary><p class="mailtext">{{c.body}}</p></details>{% endfor %}</details>{% endif %}
+{% if requests %}<small>{{config.get('REPLY_STATUS','Monitoring authorized requests')}}</small>{% endif %}
+{% for reply in replies %}<div class="issue"><h3>Reply #{{reply.id}} · request #{{reply.request_id}}</h3><small>{{reply.received_at|local}}</small>
+<details><summary>Analysis and technical findings</summary>{% for finding,a in ((reply.analysis_json or '{}')|unpack).items() %}<div class="ev"><b>{{finding}} · {{"AI assessment · supporting evidence" if a.supported else a.assessment|capitalize}}</b>{% if a.citations %}{% for c in a.citations %}<p>“{{c.quote}}” <small>{{c.document_ref}} · {{c.source}}</small></p>{% endfor %}{% elif a.quote %}<p>“{{a.quote}}” <small>{{a.source}}</small></p>{% endif %}{% for requirement in a.requirements %}<p>{{requirement.requirement}} · {{requirement.status}}</p>{% endfor %}<p>{{a.proposal}}</p></div>{% else %}<p>{{'Analysis needs attention' if reply.attempts>=3 else 'Offline replay · see purchasing evidence' if config.OFFLINE else 'Analysis pending'}}</p>{% endfor %}
+</details><details><summary>Response evidence</summary><a href="/invoice/{{r.id}}/reply/{{reply.id}}">Download original email and attachments</a>{% for source,content in (reply.sources_json|unpack).items() %}<p><b>{{source}}</b></p><p class="mailtext">{{content or 'Attachment retained; manual inspection required.'}}</p>{% endfor %}</details></div>{% endfor %}
+</div></section>
