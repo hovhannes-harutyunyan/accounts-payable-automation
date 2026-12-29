@@ -17,7 +17,7 @@ Strategic Finance, FP&A & AI Automation
 
 ![Business Process & Financial Controls Map](docs/artifacts/business-process-controls.png)
 
-Planned GitHub Pages case study URL (not live): <https://hovhannes-harutyunyan.github.io/accounts-payable-automation/> · [Open the local executive case study](index.html)
+GitHub Pages case study: <https://hovhannes-harutyunyan.github.io/accounts-payable-automation/> · [Open the local executive case study](index.html)
 
 **Executive case study** — Open [index.html](index.html) locally in a browser after downloading the project. All images and styles are included.
 
